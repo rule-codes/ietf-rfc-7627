@@ -57,7 +57,7 @@ extension `IETF.RFC.7627 Tests` {
     @Suite
     struct `ACVP RFC7627 key derivation` {
         @Test(arguments: `IETF.RFC.7627 Tests`.acvp.indices)
-        func `Extended master secret and key block match the ACVP vector`(index: Int) throws {
+        func `Extended session secret and key block match the ACVP vector`(index: Int) throws {
             let vector = `IETF.RFC.7627 Tests`.acvp[index]
             let prf = vector.hash.prf
             let secret = IETF.RFC.`7627`.masterSecret(
