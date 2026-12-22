@@ -1,3 +1,5 @@
+import Cardinal
+
 extension `IETF.RFC.7627 Tests` {
     static let acvp: [Vector] = [
         Vector(

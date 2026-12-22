@@ -1,4 +1,5 @@
 import Binary
+import Cardinal
 import IETF_RFC_2104
 import IETF_RFC_5246
 import IETF_RFC_8446
@@ -29,7 +30,7 @@ extension `IETF.RFC.7627 Tests` {
 
     struct Vector: Sendable {
         let hash: Hash
-        let keyBlockLength: Int
+        let keyBlockLength: Cardinal
         let preMasterSecret: String
         let sessionHash: String
         let clientRandom: String
