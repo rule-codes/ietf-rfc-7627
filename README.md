@@ -1,9 +1,32 @@
 # ietf-rfc-7627
 
-Use this package when a TLS 1.2 handshake uses the extended master secret, which binds the master secret to the whole handshake. Start from `IETF.RFC.`7627`.masterSecret(preMasterSecret:sessionHash:prf:)` for the secret and `IETF.RFC.`7627`.Extension` for the extension. For the PRF, the key block and the rest of TLS 1.2, use ietf-rfc-5246; for the extension envelope, ietf-rfc-8446.
+Use this package when you send the extended master secret extension of RFC 7627 or derive the TLS 1.2 master secret from the session hash.
 
-## Laws
+Class: standard.
 
-- The master secret is the PRF of the pre-master secret with the label "extended master secret" and the session hash as its seed, cut to 48 bytes. It does no cryptography itself: the PRF carries the HMAC you pass to ietf-rfc-5246.
-- The session hash is the hash of every handshake message up to and including the ClientKeyExchange; the package takes it as bytes and does not compute it.
-- The extension is type 23 and its body is empty. A body that is not empty is refused as trailing data.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-7627", branch: "main")`
+- `.product(name: "IETF RFC 7627", package: "ietf-rfc-7627")`
+
+## Products
+
+- `IETF RFC 7627` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_7627
+
+- `IETF.RFC.7627` (enum)
+- `IETF.RFC.7627.Extension` (struct)
+- `IETF.RFC.7627.Extension.Error` (enum)
