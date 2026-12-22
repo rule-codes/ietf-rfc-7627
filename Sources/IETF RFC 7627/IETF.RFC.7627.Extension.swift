@@ -2,7 +2,7 @@ public import Binary
 public import IETF_RFC_8446
 
 extension IETF.RFC.`7627` {
-    @frozen public struct Extension: Sendable, Hashable {
+    @frozen public struct Extension: Hashable {
         public init() {}
     }
 }
