@@ -2,7 +2,7 @@
     import Benchmark
     import IETF_RFC_5246
     import IETF_RFC_7627
-    import IETF_RFC_8446
+    import IETF_RFC_9846
     import Testing
 
     extension Allocations {
@@ -27,7 +27,7 @@
         @Test
         func `IETF.RFC.7627.Extension.extensionData by hand`() {
             Self.record("IETF.RFC.7627.Extension.extensionData", expected: 0) {
-                do throws(IETF.RFC.`8446`.Extension.Data.Error) {
+                do throws(IETF.RFC.`9846`.Extension.Data.Error) {
                     Benchmark.consume(try IETF.RFC.`7627`.Extension().extensionData)
                 } catch {}
             }

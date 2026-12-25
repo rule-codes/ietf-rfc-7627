@@ -2,7 +2,7 @@ import Binary
 import Cardinal
 import IETF_RFC_2104
 import IETF_RFC_5246
-import IETF_RFC_8446
+import IETF_RFC_9846
 import Testing
 
 @testable import IETF_RFC_7627
@@ -88,7 +88,7 @@ extension `IETF.RFC.7627 Tests` {
         @Test
         func `The extension is type 23 with an empty body`() throws {
             let data = try IETF.RFC.`7627`.Extension().extensionData
-            #expect(data.type == IETF.RFC.`8446`.ExtensionType(rawValue: 23))
+            #expect(data.type == IETF.RFC.`9846`.ExtensionType(rawValue: 23))
             #expect(data.bytes == `IETF.RFC.7627 Tests`.bytes("00170000"))
             #expect(try IETF.RFC.`7627`.Extension(binary: data.data) == IETF.RFC.`7627`.Extension())
         }

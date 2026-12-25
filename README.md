@@ -31,6 +31,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IETF.RFC.7627.Extension` (struct)
 - `IETF.RFC.7627.Extension.Error` (enum)
 
+## Later documents
+
+- Does not follow RFC 9846: It renames the extension and does not repeat how its secret is computed, which a client still needs for a server that speaks only TLS 1.2.
+
 ## Left out
 
 RFC 9846 replaced RFC 7627 in July 2026. This package stays with RFC 7627 on purpose. RFC 9846 renames the extension and does not repeat how its secret is computed, and a client still needs that for a server that speaks only TLS 1.2.
