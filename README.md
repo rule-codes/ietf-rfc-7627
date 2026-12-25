@@ -30,3 +30,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IETF.RFC.7627` (enum)
 - `IETF.RFC.7627.Extension` (struct)
 - `IETF.RFC.7627.Extension.Error` (enum)
+
+## Left out
+
+RFC 9846 replaced RFC 7627 in July 2026. This package stays with RFC 7627 on purpose. RFC 9846 renames the extension and does not repeat how its secret is computed, and a client still needs that for a server that speaks only TLS 1.2.
+
+- The new names of RFC 9846, section 11.1 and appendix D: `extended_main_secret` for `extended_master_secret`, and "main secret" for "master secret". This package keeps the names of RFC 7627. The code point and the PRF label stay the same, so no byte on the wire and no derived secret differs.
