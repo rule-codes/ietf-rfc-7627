@@ -10,12 +10,12 @@
         func `IETF.RFC.7627.masterSecret(preMasterSecret:sessionHash:prf:) by hand`() {
             let secret: [Byte] = [1, 2, 3, 4].map { Byte(bitPattern: $0) }
             let hash: [Byte] = [5, 6, 7, 8].map { Byte(bitPattern: $0) }
-            Self.record("IETF.RFC.7627.masterSecret(preMasterSecret:sessionHash:prf:)", expected: 4) {
+            Self.record("IETF.RFC.7627.masterSecret(preMasterSecret:sessionHash:prf:)", expected: 16) {
                 Benchmark.consume(
                     IETF.RFC.`7627`.masterSecret(
                         preMasterSecret: secret,
                         sessionHash: hash,
-                        prf: IETF.RFC.`5246`.PRF { _, message in message }
+                        prf: IETF.RFC.`5246`.PRF(.sha256)
                     )
                 )
             }
